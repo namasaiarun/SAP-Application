@@ -1,0 +1,155 @@
+<main class="dashboard-shell">
+  <header class="topbar">
+    <div class="dashboard-title">
+      <div class="brand-mark small">NA</div>
+      <div>
+        <p class="eyebrow">Nimbus Access / {{ user()?.role }}</p>
+        <h1>{{ user()?.name }}</h1>
+      </div>
+    </div>
+    <button type="button" class="ghost-action" (click)="logout()">Logout</button>
+  </header>
+
+  <section class="summary-grid">
+    <article>
+      <span>Department</span>
+      <strong>{{ user()?.department }}</strong>
+    </article>
+    <article>
+      <span>Access scope</span>
+      <strong>{{ visibleAccess() }}</strong>
+    </article>
+    <article>
+      <span>Status</span>
+      <strong>{{ user()?.status }}</strong>
+    </article>
+    <article>
+      <span>Last login</span>
+      <strong>{{ user()?.lastLogin | date:'medium' }}</strong>
+    </article>
+  </section>
+
+  <section class="workbench">
+    <div class="toolbar">
+      <label>
+        <span>Simulated network delay {{ delayMs() }} ms</span>
+        <input type="range" min="0" max="5000" step="100" [value]="delayMs()" (input)="delayMs.set(+$any($event.target).value)">
+      </label>
+      <button type="button" class="primary-action compact" (click)="load()" [disabled]="loading()">
+        {{ loading() ? 'Syncing...' : 'Sync records' }}
+      </button>
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <section class="data-section">
+      <div class="section-title">
+        <h2>Record clearance</h2>
+        <span>{{ records().length }} records</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Record</th>
+              <th>Region</th>
+              <th>Access</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (loading()) {
+              @for (row of [1, 2, 3]; track row) {
+                <tr class="skeleton-row">
+                  <td colspan="4"><span></span></td>
+                </tr>
+              }
+            } @else {
+              @for (record of records(); track record.id) {
+                <tr>
+                  <td>{{ record.title }}</td>
+                  <td>{{ record.region }}</td>
+                  <td><span class="access-pill">{{ record.accessLevel }}</span></td>
+                  <td>{{ record.updatedAt | date:'medium' }}</td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    @if (isAdmin()) {
+      <section class="admin-grid">
+        <form [formGroup]="form" (ngSubmit)="createUser()" class="user-form">
+          <h2>Provision user</h2>
+          <label>
+            <span>User ID</span>
+            <input formControlName="userId">
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" formControlName="password">
+          </label>
+          <label>
+            <span>Name</span>
+            <input formControlName="name">
+          </label>
+          <label>
+            <span>Department</span>
+            <input formControlName="department">
+          </label>
+          <label>
+            <span>Role</span>
+            <select formControlName="role">
+              @for (role of roles; track role) {
+                <option [value]="role">{{ role }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            <span>Status</span>
+            <select formControlName="status">
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </label>
+          <button class="primary-action" type="submit" [disabled]="saving() || form.invalid">
+            {{ saving() ? 'Saving...' : 'Add user' }}
+          </button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of users(); track item.id) {
+                <tr>
+                  <td>
+                    <strong>{{ item.name }}</strong>
+                    <small>{{ item.userId }} / {{ item.department }}</small>
+                  </td>
+                  <td>{{ item.role }}</td>
+                  <td>{{ item.status }}</td>
+                  <td class="actions">
+                    <button type="button" (click)="toggleStatus(item)">Toggle</button>
+                    <button type="button" class="danger" (click)="deleteUser(item)" [disabled]="item.id === user()?.id">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  </section>
+</main>

@@ -1,0 +1,76 @@
+<main class="login-shell">
+  <section class="brand-panel">
+    <div class="brand-row">
+      <div class="brand-mark">NA</div>
+      <div>
+        <strong>Nimbus Access</strong>
+        <span>Internal permission desk</span>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Operations console</p>
+      <h1>Permission Desk</h1>
+      <p class="lead">Review user identity, inspect assigned records, and test delayed API responses from one focused workspace.</p>
+    </div>
+    <div class="metrics-strip">
+      <div>
+        <strong>2</strong>
+        <span>access roles</span>
+      </div>
+      <div>
+        <strong>0-5s</strong>
+        <span>API wait lab</span>
+      </div>
+      <div>
+        <strong>Local</strong>
+        <span>JSON store</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-panel" aria-label="Login">
+    <div class="panel-heading">
+      <p class="eyebrow">Secure entry</p>
+      <h2>Open a demo session</h2>
+    </div>
+
+    <div class="quick-logins" aria-label="Demo credentials">
+      <button type="button" (click)="useDemo('General User')">General User</button>
+      <button type="button" (click)="useDemo('Admin')">Admin</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <label>
+        <span>User ID</span>
+        <input type="text" formControlName="userId" autocomplete="username">
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" autocomplete="current-password">
+      </label>
+
+      <label>
+        <span>Role</span>
+        <select formControlName="role">
+          @for (role of roles; track role) {
+            <option [value]="role">{{ role }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        <span>API delay: {{ form.controls.delayMs.value }} ms</span>
+        <input type="range" min="0" max="5000" step="100" formControlName="delayMs">
+      </label>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <button class="primary-action" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Checking access...' : 'Open workspace' }}
+      </button>
+    </form>
+  </section>
+</main>

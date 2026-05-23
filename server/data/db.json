@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "id": "usr-admin",
+      "userId": "admin",
+      "password": "admin123",
+      "role": "Admin",
+      "name": "Aditi Rao",
+      "department": "Platform Operations",
+      "status": "Active",
+      "lastLogin": "2026-05-22T16:06:24.232Z"
+    },
+    {
+      "id": "usr-general",
+      "userId": "user",
+      "password": "user123",
+      "role": "General User",
+      "name": "Rohan Mehta",
+      "department": "Customer Success",
+      "status": "Active",
+      "lastLogin": "2026-05-22T16:20:29.660Z"
+    }
+  ],
+  "records": [
+    {
+      "id": "rec-101",
+      "ownerId": "usr-general",
+      "title": "Onboarding Checklist",
+      "region": "South",
+      "accessLevel": "Read",
+      "updatedAt": "2026-05-21T10:20:00.000Z"
+    },
+    {
+      "id": "rec-102",
+      "ownerId": "usr-general",
+      "title": "Support Escalation Queue",
+      "region": "West",
+      "accessLevel": "Write",
+      "updatedAt": "2026-05-20T16:45:00.000Z"
+    },
+    {
+      "id": "rec-201",
+      "ownerId": "usr-admin",
+      "title": "Tenant Access Matrix",
+      "region": "All",
+      "accessLevel": "Admin",
+      "updatedAt": "2026-05-22T08:15:00.000Z"
+    },
+    {
+      "id": "rec-202",
+      "ownerId": "usr-admin",
+      "title": "Release Approval Board",
+      "region": "All",
+      "accessLevel": "Approve",
+      "updatedAt": "2026-05-21T13:35:00.000Z"
+    }
+  ]
+}
